@@ -4,6 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
+    # Only what goes into dist/matrix.yaml publishes a snapshot — docs, the README or CI changes don't.
+    paths:
+      - addons/**
+      - scripts/**
+      - schema/**
+  workflow_dispatch: # publish by hand (for example, after fixing this workflow)
 
 # Same failure semantics the scripts had (set -eo pipefail).
 defaults:
@@ -49,10 +55,11 @@ jobs:
           path: dist/matrix.yaml
           if-no-files-found: error
 
-  # On push to main, publish the OCI artifact to GHCR. PRs only run the validate job above.
+  # On push to main (or by hand), publish the OCI artifact to GHCR — only when the matrix differs from
+  # the one already published as latest. PRs only run the validate job above.
   publish:
     needs: validate
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       packages: write
@@ -75,9 +82,23 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # A change that leaves the merged matrix as it is (a script refactor, a comment in an add-on
+      # file) publishes nothing: compare with what latest holds now.
+      - name: Compare with the published matrix
+        id: compare
+        run: |
+          if oras pull "${REPO}:latest" -o published >/dev/null 2>&1 \
+             && cmp -s "$(find published -name matrix.yaml | head -1)" dist/matrix.yaml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "### No new snapshot — ${REPO}:latest already has this matrix" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       # Push the matrix as a single-file OCI artifact with a descriptive media type.
       # The tag is the UTC date of the upload: vYYYY.MM.DD.
       - name: Publish the OCI artifact
+        if: steps.compare.outputs.changed == 'true'
         run: |
           tag="v$(date -u +%Y.%m.%d)"
           oras push "${REPO}:${tag}" \

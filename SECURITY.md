@@ -1,13 +1,11 @@
 # Security Policy
 
-mirops-compat is a **data-only** repository — the community add-on ↔ Kubernetes compatibility matrix
-consumed by the mirops operator. It ships no runtime code. We still appreciate responsible disclosure
-for the build/publish pipeline and for the artifact it produces.
+mirops-compat is a **data-only** repository — the community add-on ↔ Kubernetes compatibility matrix that Mirops upgrade analysis checks add-ons against. It ships no runtime code; we still appreciate responsible disclosure for the build/publish pipeline and the artifact it produces. We take its security seriously and appreciate responsible disclosure.
 
 ## Supported versions
 
-The matrix is published under CalVer (`vYYYY.MM.DD`). Consumers should pin or track the **latest
-published** matrix; older snapshots are not patched.
+The matrix is published as an OCI artifact under CalVer (`vYYYY.MM.DD`) and `latest`. Track the latest
+snapshot; older snapshots are not patched.
 
 ## Reporting a vulnerability
 
@@ -19,18 +17,20 @@ Report privately through either channel:
   This opens a private advisory visible only to the maintainers.
 - **Email** — [security@mirops.com](mailto:security@mirops.com).
 
+Please include a description of the issue and its impact, steps to reproduce, and the snapshot (tag) or commit affected.
+
 ### What to expect
 
 - **Acknowledgement** within a few business days.
 - An assessment and, if confirmed, a fix timeline shared with you.
 - Credit in the advisory once a fix is released, unless you prefer to remain anonymous.
 
-## What is (and isn't) a security issue
+## Scope & hardening notes
 
-- **Not** a security issue: inaccurate compatibility data (a wrong version range). That's a normal
-  bug — open an issue or PR. Every add-on file is schema-validated in CI, and the operator treats the
-  matrix as advice, not a secret.
-- **Is** a security issue: a way to poison the published OCI artifact, bypass schema validation, or
-  abuse the build/publish workflow (e.g. supply-chain or credential exposure in CI).
+- **Not** a security issue: inaccurate compatibility data (a wrong version range). That's a normal bug —
+  open an issue or PR. Every add-on file is schema-validated in CI, and the operator treats the matrix
+  as advice, not a secret.
+- **Is** a security issue: a way to poison the published OCI artifact, bypass schema validation, or abuse
+  the build/publish workflow (for example, supply-chain or credential exposure in CI).
 
-Thank you for helping keep mirops and its users safe.
+Thank you for helping keep Mirops and its users safe.

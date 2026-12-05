@@ -4,8 +4,8 @@ mirops-compat is a **data-only** repository — the community add-on ↔ Kuberne
 
 ## Supported versions
 
-The matrix is published as an OCI artifact under CalVer (`vYYYY.MM.DD`) and `latest`. Track the latest
-snapshot; older snapshots are not patched.
+The matrix is published as an OCI artifact under CalVer (`vYYYY.MM.DD`) and `latest`, only when its
+content changes. Track the latest snapshot; older snapshots are not patched.
 
 ## Reporting a vulnerability
 

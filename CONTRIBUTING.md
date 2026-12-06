@@ -67,13 +67,18 @@ test: …      # tests only
 chore: …     # tooling, dependencies
 ```
 
-Here the title doesn't pick a version — every merge to `main` publishes one (see below).
+Here the title doesn't pick a version — the matrix does (see below).
 
 ## How releases work
 
-Merging to `main` is the release — **every merge**, whatever its title. CI builds `dist/matrix.yaml`
-and publishes the OCI artifact to `ghcr.io/miropshq/mirops-compat:vYYYY.MM.DD` and `:latest`, where the
-tag is the **UTC date of the upload** — two merges on the same day overwrite the same tag.
+A merge to `main` that changes the matrix is the release. CI builds `dist/matrix.yaml` and, when it
+differs from the one published as `latest`, publishes the OCI artifact to
+`ghcr.io/miropshq/mirops-compat:vYYYY.MM.DD` and moves `:latest` to it. The tag is the **UTC date of the
+upload** — two releases on the same day overwrite the same tag.
+
+Only changes under `addons/`, `scripts/` or `schema/` run the release, and a build that leaves the matrix
+as it is publishes nothing — docs, README and CI changes never create a snapshot. A maintainer can also
+run it by hand (*Actions → Run workflow*).
 
 The operator embeds the snapshot it was built with; the chart can point a running operator at a newer
 one (`compatMatrix` in its values).

@@ -1,5 +1,7 @@
 # Mirops compatibility catalog
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 This repository maintains source-backed Kubernetes add-on compatibility rules used by Mirops upgrade analyses. Each rule maps a conservative add-on version range to Kubernetes versions supported by cited vendor documentation.
 
 ![Compatibility catalog flow from vendor sources and reviewed rules to generated matrix snapshots and operator findings](docs/images/compat-catalog-flow.svg)

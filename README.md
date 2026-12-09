@@ -21,9 +21,9 @@ The catalog builds a deterministic matrix that can be embedded in the operator i
 
 ## How the operator selects a matrix
 
-The operator uses its embedded snapshot by default. If the `mirops-compatibility-matrix` ConfigMap is present, its data overrides the embedded matrix. The Helm chart can populate that ConfigMap from a pinned OCI snapshot or from administrator-supplied rules.
+The operator uses its embedded snapshot by default. If the `mirops-compatibility-matrix` ConfigMap is present, it overrides the embedded matrix **per add-on**: the add-ons it lists use its rules, and every other add-on keeps the embedded ones. The Helm chart can fill that ConfigMap from a pinned OCI snapshot (`compatMatrix.enabled`), or you can create it yourself with your own rules (key `matrix.yaml`).
 
-![Embedded matrix is the default; a Helm-populated compatibility ConfigMap takes precedence](docs/images/compat-matrix-selection.svg)
+![The embedded matrix is always there; per add-on, the rules in the compatibility ConfigMap replace it, and every other add-on keeps the embedded rules](docs/images/compat-matrix-selection.svg)
 
 The operator never contacts a registry at runtime. It can start offline or when GHCR is unavailable; OCI access is only needed when pulling a snapshot during deployment.
 
@@ -53,9 +53,9 @@ Without that ConfigMap, the operator uses the snapshot embedded in its image, wh
 
 ## Release flow
 
-A pull request updates source-backed rule files. CI validates the schema and catalog-wide invariants. The release workflow generates `dist/matrix.yaml`, publishes a date-tagged OCI artifact, and updates `latest`. The Helm chart can then pull a pinned snapshot into the override ConfigMap; a later operator release can embed the new matrix.
+A pull request updates source-backed rule files. CI validates the schema and catalog-wide invariants. On merge to `main`, the release workflow runs only when `addons/`, `scripts/` or `schema/` change: it generates `dist/matrix.yaml` and, when it differs from `latest`, publishes a date-tagged OCI artifact and moves `latest`. Docs and README changes publish nothing. The Helm chart can then pull a pinned snapshot into the override ConfigMap; a later operator release can embed the new matrix.
 
-![Catalog release flow from a reviewed rule change through validation and OCI publication](docs/images/compat-release-flow.svg)
+![Catalog release flow from a reviewed rule change through validation; a snapshot is published only when the matrix changes](docs/images/compat-release-flow.svg)
 
 ## Add-on file format
 

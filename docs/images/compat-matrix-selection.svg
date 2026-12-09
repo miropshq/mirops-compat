@@ -2,26 +2,26 @@
 <title id="title">How the operator picks the compatibility matrix</title><desc id="desc">The embedded matrix, baked into the operator image, is always there. With compatMatrix.enabled, a Helm hook Job pulls a pinned snapshot into the mirops-compatibility-matrix ConfigMap. Each upgrade analysis loads the embedded matrix and, per add-on, replaces its rules with the ConfigMap&#x27;s; add-ons the override doesn&#x27;t list keep the embedded rules. No ConfigMap, embedded only.</desc>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff6ff"/><stop offset="1" stop-color="#fdf2f8"/></linearGradient><filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#1e293b" flood-opacity=".12"/></filter><marker id="arr-64748b" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#64748b"/></marker><marker id="arr-f97316" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#f97316"/></marker></defs>
 <rect width="1100" height="420" rx="28" fill="url(#bg)"/>
-<g filter="url(#s)"><rect x="40" y="115" width="280" height="100" rx="18" fill="#fff" stroke="#93c5fd" stroke-width="2"/><rect x="40" y="265" width="280" height="100" rx="18" fill="#fff" stroke="#fdba74" stroke-width="2" stroke-dasharray="8 6"/><rect x="380" y="265" width="250" height="100" rx="18" fill="#fff" stroke="#fdba74" stroke-width="2"/><rect x="690" y="160" width="370" height="140" rx="18" fill="#172554" stroke="#172554" stroke-width="2"/></g>
-<path fill="none" d="M630 315C665 315 660 265 689 265" stroke="#f97316" stroke-width="3" marker-end="url(#arr-f97316)"/>
-<path fill="none" d="M320 315H379" stroke="#f97316" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-f97316)"/>
-<path fill="none" d="M320 165C520 165 520 200 689 200" stroke="#64748b" stroke-width="3" marker-end="url(#arr-64748b)"/>
+<g filter="url(#s)"><rect x="40" y="115" width="280" height="100" rx="18" fill="#fff" stroke="#93c5fd" stroke-width="2"/><rect x="40" y="265" width="260" height="100" rx="18" fill="#fff" stroke="#fdba74" stroke-width="2" stroke-dasharray="8 6"/><rect x="345" y="265" width="250" height="100" rx="18" fill="#fff" stroke="#fdba74" stroke-width="2"/><rect x="690" y="115" width="370" height="250" rx="18" fill="#172554" stroke="#172554" stroke-width="2"/></g>
+<path fill="none" d="M595 315H689" stroke="#f97316" stroke-width="3" marker-end="url(#arr-f97316)"/>
+<path fill="none" d="M300 315H344" stroke="#f97316" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-f97316)"/>
+<path fill="none" d="M320 165H689" stroke="#64748b" stroke-width="3" marker-end="url(#arr-64748b)"/>
 <text x="48" y="52" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" fill="#172554">Per add-on, the override wins; the embedded matrix fills the rest</text>
 <text x="48" y="82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#475569">The operator never pulls from the registry at runtime; without a ConfigMap it uses the embedded matrix.</text>
 <text x="180.0" y="150" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#1d4ed8">Embedded matrix</text>
 <text x="180.0" y="175" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#334155">baked into the operator image</text>
 <text x="180.0" y="196" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">always there · works offline</text>
-<text x="180.0" y="300" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#c2410c">OCI snapshot (optional)</text>
-<text x="180.0" y="325" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#334155">compatMatrix.version</text>
-<text x="180.0" y="346" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">pinned in Helm values</text>
-<text x="505.0" y="300" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#c2410c">Helm hook Job</text>
-<text x="505.0" y="324" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#334155">oras pull at install / upgrade</text>
-<text x="505.0" y="346" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">→ mirops-compatibility-matrix</text>
-<text x="875.0" y="204" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#ffffff">Upgrade analysis</text>
-<text x="875.0" y="229" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#cbd5e1">loads the embedded matrix, then</text>
-<text x="875.0" y="251" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#cbd5e1">per add-on: ConfigMap rules replace it</text>
-<text x="875.0" y="272" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#cbd5e1">add-ons not listed keep embedded rules</text>
-<text x="500" y="158" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#334155">always</text>
-<text x="600" y="255" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#c2410c">ConfigMap, if present</text>
+<text x="170.0" y="300" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#c2410c">OCI snapshot (optional)</text>
+<text x="170.0" y="325" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#334155">compatMatrix.version</text>
+<text x="170.0" y="346" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">pinned in Helm values</text>
+<text x="470.0" y="300" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#c2410c">Helm hook Job</text>
+<text x="470.0" y="324" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#334155">oras pull at install / upgrade</text>
+<text x="470.0" y="346" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">→ mirops-compatibility-matrix</text>
+<text x="875.0" y="214" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#ffffff">Upgrade analysis</text>
+<text x="875.0" y="239" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#cbd5e1">loads the embedded matrix, then</text>
+<text x="875.0" y="261" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#cbd5e1">per add-on: ConfigMap rules replace it</text>
+<text x="875.0" y="282" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#cbd5e1">add-ons not listed keep embedded rules</text>
+<text x="505" y="155" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#334155">always</text>
+<text x="642" y="305" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#c2410c">ConfigMap</text>
 <text x="48" y="400" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#64748b">No ConfigMap (compatMatrix.enabled=false, the default) means the embedded matrix alone.</text>
 </svg>

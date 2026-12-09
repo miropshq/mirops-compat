@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
-<title id="title">Mirops compatibility catalog flow</title><desc id="desc">Vendor support pages back each add-on file&#x27;s rules, reviewed in a pull request. CI checks the schema and the catalog and builds dist/matrix.yaml, published as an OCI snapshot. The operator image embeds one snapshot at build time; the Helm chart can pull another into a ConfigMap as an override. Upgrade analysis uses the result for add-on compatibility findings.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<title id="title">Mirops compatibility catalog flow</title><desc id="desc">Vendor support pages back each add-on file&#x27;s rules, reviewed in a pull request. CI checks the schema and the catalog and builds dist/matrix.yaml, published as an OCI snapshot. The operator image embeds one snapshot at build time; the Helm chart can pull another into a ConfigMap as an override. Upgrade analysis uses both: per add-on, the override&#x27;s rules replace the embedded ones.</desc>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff6ff"/><stop offset="1" stop-color="#fdf2f8"/></linearGradient><filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#1e293b" flood-opacity=".12"/></filter><marker id="arr-64748b" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#64748b"/></marker><marker id="arr-f97316" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#f97316"/></marker></defs>
-<rect width="1200" height="470" rx="28" fill="url(#bg)"/>
-<g filter="url(#s)"><rect x="40" y="115" width="200" height="110" rx="18" fill="#fff" stroke="#93c5fd" stroke-width="2"/><rect x="290" y="115" width="210" height="110" rx="18" fill="#fff" stroke="#c4b5fd" stroke-width="2"/><rect x="550" y="115" width="210" height="110" rx="18" fill="#fff" stroke="#6ee7b7" stroke-width="2"/><rect x="810" y="115" width="350" height="110" rx="18" fill="#fff" stroke="#fda4af" stroke-width="2"/><rect x="560" y="290" width="330" height="100" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><rect x="930" y="290" width="230" height="100" rx="18" fill="#fff" stroke="#fdba74" stroke-width="2" stroke-dasharray="8 6"/><rect x="40" y="290" width="440" height="100" rx="18" fill="#172554" stroke="#172554" stroke-width="2"/></g>
-<path fill="none" d="M990 391C960 440 300 440 260 391" stroke="#f97316" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-f97316)"/>
-<path fill="none" d="M560 340H481" stroke="#64748b" stroke-width="3" marker-end="url(#arr-64748b)"/>
-<path fill="none" d="M1045 225V289" stroke="#f97316" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-f97316)"/>
-<path fill="none" d="M840 225V289" stroke="#64748b" stroke-width="3" marker-end="url(#arr-64748b)"/>
+<rect width="1200" height="560" rx="28" fill="url(#bg)"/>
+<g filter="url(#s)"><rect x="40" y="115" width="200" height="110" rx="18" fill="#fff" stroke="#93c5fd" stroke-width="2"/><rect x="290" y="115" width="210" height="110" rx="18" fill="#fff" stroke="#c4b5fd" stroke-width="2"/><rect x="550" y="115" width="210" height="110" rx="18" fill="#fff" stroke="#6ee7b7" stroke-width="2"/><rect x="810" y="115" width="350" height="110" rx="18" fill="#fff" stroke="#fda4af" stroke-width="2"/><rect x="810" y="290" width="165" height="100" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><rect x="995" y="290" width="165" height="100" rx="18" fill="#fff" stroke="#fdba74" stroke-width="2" stroke-dasharray="8 6"/><rect x="810" y="440" width="350" height="90" rx="18" fill="#172554" stroke="#172554" stroke-width="2"/></g>
+<path fill="none" d="M1078 390V439" stroke="#f97316" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-f97316)"/>
+<path fill="none" d="M892 390V439" stroke="#64748b" stroke-width="3" marker-end="url(#arr-64748b)"/>
+<path fill="none" d="M1078 225V289" stroke="#f97316" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-f97316)"/>
+<path fill="none" d="M892 225V289" stroke="#64748b" stroke-width="3" marker-end="url(#arr-64748b)"/>
 <path fill="none" d="M760 170H809" stroke="#64748b" stroke-width="3" marker-end="url(#arr-64748b)"/>
 <path fill="none" d="M500 170H549" stroke="#64748b" stroke-width="3" marker-end="url(#arr-64748b)"/>
 <path fill="none" d="M240 170H289" stroke="#64748b" stroke-width="3" marker-end="url(#arr-64748b)"/>
@@ -24,15 +24,18 @@
 <text x="985.0" y="155" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#be123c">OCI snapshot</text>
 <text x="985.0" y="180" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#334155">ghcr.io/miropshq/mirops-compat</text>
 <text x="985.0" y="201" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">vYYYY.MM.DD · latest</text>
-<text x="725.0" y="324" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">Embedded in the operator</text>
-<text x="725.0" y="350" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#334155">pulled at image build</text>
-<text x="725.0" y="370" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">COMPAT_VERSION</text>
-<text x="1045.0" y="324" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#c2410c">Override (optional)</text>
-<text x="1045.0" y="350" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#334155">Helm compatMatrix.enabled</text>
-<text x="1045.0" y="370" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">→ ConfigMap</text>
-<text x="260.0" y="336" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#ffffff">Upgrade analysis</text>
-<text x="260.0" y="360" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#cbd5e1">add-on compatibility with the target version</text>
-<text x="828" y="262" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#334155">at build</text>
-<text x="1057" y="262" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#c2410c">pinned version</text>
-<text x="620" y="456" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#c2410c">per add-on, replaces the embedded rules</text>
+<text x="892.5" y="325" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">Embedded</text>
+<text x="892.5" y="349" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#334155">at the operator&#x27;s</text>
+<text x="892.5" y="370" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#334155">image build</text>
+<text x="1077.5" y="325" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#c2410c">Override</text>
+<text x="1077.5" y="349" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#334155">optional · Helm</text>
+<text x="1077.5" y="370" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#334155">→ ConfigMap</text>
+<text x="985.0" y="481" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#ffffff">Upgrade analysis</text>
+<text x="985.0" y="505" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#cbd5e1">per add-on, override rules replace the embedded</text>
+<text x="880" y="262" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#334155">COMPAT_VERSION</text>
+<text x="1066" y="262" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#c2410c">compatMatrix.version</text>
+<text x="48" y="330" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#334155">The embedded snapshot is always there and works offline.</text>
+<text x="48" y="356" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#334155">The override is optional: a Helm hook Job pulls a pinned</text>
+<text x="48" y="378" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#334155">snapshot into the mirops-compatibility-matrix ConfigMap.</text>
+<text x="48" y="474" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#334155">Add-ons the override doesn&#x27;t list keep the embedded rules.</text>
 </svg>
